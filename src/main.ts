@@ -3,7 +3,8 @@ import "igniteui-webcomponents/themes/light/bootstrap.css";
 import "@infragistics/igniteui-webcomponents-grids/grids/themes/light/bootstrap.css";
 import "@infragistics/igniteui-webcomponents-grids/grids/combined.js";
 
-import { IgcGridComponent } from "@infragistics/igniteui-webcomponents-grids/grids";
+import { IgcGridComponent, IgcGridToolbarExporterComponent } from "@infragistics/igniteui-webcomponents-grids/grids";
+import { notoSansJpBase64 } from "./notoSansJpFont";
 
 const employees = [
   { id: 1, name: "田中 太郎", department: "エンジニアリング", position: "シニア開発者", salary: 9500000, hireDate: new Date(2020, 0, 15) },
@@ -16,3 +17,25 @@ const employees = [
 
 const grid = document.querySelector("#grid") as IgcGridComponent;
 grid.data = employees;
+
+// エクスポートのイベント引数の型には、PDF 用の customFont が含まれていない
+type PdfExporterOptions = {
+  fileName: string;
+  customFont?: { name: string; data: string };
+};
+
+const fontBase64 = await notoSansJpBase64;
+if (fontBase64) {
+  const exporter = document.querySelector("#exporter") as IgcGridToolbarExporterComponent;
+
+  // PDF エクスポートの開始時に、日本語に対応したフォントをカスタムフォントとして設定する
+  exporter.addEventListener("exportStarted", (event) => {
+    const options = event.detail.options as PdfExporterOptions;
+    if (options.fileName.endsWith(".pdf")) {
+      options.customFont = { name: "NotoSansJP", data: fontBase64 };
+    }
+  });
+
+  // フォントを読み込み終えたので、エクスポートボタンを表示する
+  exporter.hidden = false;
+}

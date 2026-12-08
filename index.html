@@ -11,7 +11,8 @@
       <igc-grid id="grid" primary-key="id" auto-generate="false" width="100%" height="420px">
         <igc-grid-toolbar>
           <igc-grid-toolbar-actions>
-            <igc-grid-toolbar-exporter id="exporter" export-c-s-v="false" export-excel="false" export-p-d-f="true" filename="employees"></igc-grid-toolbar-exporter>
+            <!-- フォントを読み込み終わるまで、エクスポート機能は表示しない -->
+            <igc-grid-toolbar-exporter id="exporter" hidden export-c-s-v="false" export-excel="false" export-p-d-f="true" filename="employees"></igc-grid-toolbar-exporter>
           </igc-grid-toolbar-actions>
         </igc-grid-toolbar>
         <igc-column field="id" header="ID" data-type="number" hidden="true"></igc-column>
