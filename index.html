@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="wc.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KB18968_IgcGrid_PDFExport</title>
+  </head>
+  <body class="ig-typography ig-scroll">
+    <div style="max-width: 900px; padding: 24px; margin: auto; display: flex; flex-direction: column; gap: 24px">
+      <igc-grid id="grid" primary-key="id" auto-generate="false" width="100%" height="420px">
+        <igc-grid-toolbar>
+          <igc-grid-toolbar-actions>
+            <igc-grid-toolbar-exporter id="exporter" export-c-s-v="false" export-excel="false" export-p-d-f="true" filename="employees"></igc-grid-toolbar-exporter>
+          </igc-grid-toolbar-actions>
+        </igc-grid-toolbar>
+        <igc-column field="id" header="ID" data-type="number" hidden="true"></igc-column>
+        <igc-column field="name" header="氏名" sortable="true" resizable="true"></igc-column>
+        <igc-column field="department" header="部署" sortable="true"></igc-column>
+        <igc-column field="position" header="役職" sortable="true"></igc-column>
+        <igc-column field="salary" header="給与" data-type="currency" sortable="true"></igc-column>
+        <igc-column field="hireDate" header="入社日" data-type="date" sortable="true"></igc-column>
+      </igc-grid>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
